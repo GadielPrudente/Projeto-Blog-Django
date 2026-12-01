@@ -1,4 +1,5 @@
 from django.db import models
+from utils.model_validators import validate_png
 
 # Create your models here.
 
@@ -35,7 +36,8 @@ class SiteSetup(models.Model):
     show_footer = models.BooleanField(default=True)
 
     favicon = models.ImageField(upload_to='assets/favicons/%Y/%m/', 
-                                blank=True, null=True, default='')
+                                blank=True, null=True, default='',
+                                validators=[validate_png])
 
     def __str__(self):
         return self.title
